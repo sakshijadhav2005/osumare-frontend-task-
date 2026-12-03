@@ -3,7 +3,6 @@
   background-color: var(--color-surface);
 }
 
-/* 1 column on phones, 2 on tablets, 4 on desktop (as in the design) */
 .grid {
   display: grid;
   grid-template-columns: 1fr;

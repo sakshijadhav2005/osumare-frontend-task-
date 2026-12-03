@@ -14,7 +14,6 @@ import Footer from './components/Footer/Footer';
 function App() {
   return (
     <>
-      {/* Lets keyboard users jump past the header straight to the content */}
       <a className="skip-link" href="#main">
         Skip to main content
       </a>

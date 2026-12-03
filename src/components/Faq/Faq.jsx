@@ -3,15 +3,15 @@ import SectionHeading from '../ui/SectionHeading';
 import faqs from './faqData';
 import styles from './Faq.module.css';
 
-// Accordion: one answer open at a time. Clicking the open question closes it.
-// Each question is a real <button> with aria-expanded, so keyboard and
-// screen reader users know whether its answer is shown.
 function Faq() {
-  // The design shows the third question open, so we start with that one
   const [openIndex, setOpenIndex] = useState(2);
 
   function toggle(index) {
-    setOpenIndex((current) => (current === index ? null : index));
+    if (openIndex === index) {
+      setOpenIndex(null);
+    } else {
+      setOpenIndex(index);
+    }
   }
 
   return (
@@ -47,7 +47,7 @@ function Faq() {
                   </button>
                 </h3>
 
-                <div id={panelId} role="region" aria-labelledby={buttonId} className={styles.panel}>
+                <div id={panelId} className={styles.panel}>
                   <div className={styles.panelInner}>
                     <p className={styles.answer}>{answer}</p>
                   </div>

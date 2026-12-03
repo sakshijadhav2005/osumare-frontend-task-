@@ -1,6 +1,3 @@
-// In the Figma design all three questions read "How does Osumare measure
-// campaign success?" (copy-paste placeholder). Questions 1 and 2 are written
-// to fit the page; question 3 and its answer are the design's own text.
 const faqs = [
   {
     question: 'How does Osumare help real estate businesses generate leads?',

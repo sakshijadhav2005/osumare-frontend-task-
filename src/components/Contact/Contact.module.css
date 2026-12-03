@@ -11,8 +11,6 @@
   box-shadow: 0 10px 40px rgb(16 24 40 / 0.08);
 }
 
-/* Phone: one column. Tablet+: Name/Phone/Email on the left,
-   Message on the right spanning all three rows (as in the design). */
 .fields {
   display: grid;
   gap: 1.25rem 1.5rem;
@@ -45,7 +43,6 @@
 .input {
   width: 100%;
   padding: 0.75rem 0.875rem;
-  /* 3.2:1 against the field and the card (WCAG asks 3:1 for field outlines) */
   border: 1px solid #868e9c;
   border-radius: var(--radius-sm);
   background-color: #fafafa;
@@ -57,7 +54,7 @@
 }
 
 .input::placeholder {
-  color: #667085; /* 4.8:1, readable */
+  color: #667085;
 }
 
 .input:hover {
@@ -69,7 +66,6 @@
   background-color: #fff;
 }
 
-/* The message box grows to fill the full height of the right column */
 textarea.input {
   flex: 1;
   min-height: 9rem;

@@ -1,5 +1,3 @@
-// Decorative icons for the insight cards (24 x 24, hidden from screen readers)
-
 function Icon({ children }) {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">

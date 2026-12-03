@@ -2,7 +2,6 @@
   padding-block: var(--section-space) 1.5rem;
 }
 
-/* Rounded light-blue panel */
 .card {
   display: grid;
   gap: 2.5rem;
@@ -11,7 +10,6 @@
   background: linear-gradient(120deg, #eef4ff 0%, #e3edfd 60%, #dbe8fc 100%);
 }
 
-/* Tablet: brand on top, menu and social side by side */
 @media (min-width: 640px) {
   .card {
     grid-template-columns: 1fr 1fr;
@@ -22,7 +20,6 @@
   }
 }
 
-/* Desktop: three columns, brand wider */
 @media (min-width: 960px) {
   .card {
     grid-template-columns: 1.7fr 1fr 1fr;
@@ -99,7 +96,6 @@
   gap: 0.875rem;
 }
 
-/* Two rows of round white icon buttons */
 .social {
   display: grid;
   grid-template-columns: repeat(4, 2.75rem);

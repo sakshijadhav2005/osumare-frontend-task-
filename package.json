@@ -1,5 +1,5 @@
 {
-  "name": "frontend",
+  "name": "osumare-landing-page",
   "version": "1.0.0",
   "description": "Responsive landing page built with React and Vite",
   "scripts": {
@@ -10,9 +10,6 @@
   "keywords": [],
   "type": "module",
   "dependencies": {
-    "@fontsource-variable/montserrat": "^5.3.0",
-    "@fontsource-variable/open-sans": "^5.3.0",
-    "@fontsource/poppins": "^5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

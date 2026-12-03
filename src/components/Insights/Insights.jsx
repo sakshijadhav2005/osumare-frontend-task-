@@ -1,6 +1,7 @@
 import SectionHeading from '../ui/SectionHeading';
 import Illustration from '../ui/Illustration';
 import { SparkleIcon, BoltIcon, ShieldIcon, SearchDocIcon } from './icons';
+import insightsImage from '../../assets/images/insights.webp';
 import styles from './Insights.module.css';
 
 const insights = [
@@ -51,12 +52,12 @@ function Insights() {
             ))}
           </ul>
 
-          {/* Grey panel behind the illustration; the cards overlap its left edge */}
           <div className={styles.panel}>
             <Illustration
+              src={insightsImage}
               alt="Presenter pointing at a board that says 'We Are Expert'"
-              width={560}
-              height={420}
+              width={478}
+              height={468}
               className={styles.image}
             />
           </div>

@@ -1,9 +1,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  /* Leaves room for the header, which sits on top of the hero */
   padding-top: clamp(7rem, 14vw, 10rem);
-  /* Soft blue glow at the top right, fading into light grey */
   background:
     radial-gradient(ellipse 60% 55% at 85% 15%, #e4eeff 0%, transparent 70%),
     linear-gradient(#ffffff, #f8f9fb);
@@ -38,13 +36,11 @@
   color: var(--color-text);
 }
 
-/* Illustration area with skyline behind and a grey "ground" band */
 .scene {
   position: relative;
   margin-top: clamp(2rem, 5vw, 3.5rem);
 }
 
-/* Full width, height follows the drawing's 1440:360 shape */
 .skyline {
   position: absolute;
   left: 0;
@@ -53,7 +49,6 @@
   fill: #f0f2f5;
 }
 
-/* Ground band, with white below it (as in the design) */
 .scene::before {
   content: '';
   position: absolute;

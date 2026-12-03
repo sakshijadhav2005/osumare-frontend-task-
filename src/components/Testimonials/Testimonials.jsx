@@ -4,10 +4,6 @@ import Illustration from '../ui/Illustration';
 import testimonials from './testimonialsData';
 import styles from './Testimonials.module.css';
 
-// Slider that shows one testimonial at a time.
-// - Changes only when the user clicks an arrow (no autoplay, WCAG 2.2.2).
-// - Wraps around: "next" on the last slide goes back to the first.
-// - aria-live="polite" makes screen readers read the new slide after a click.
 function Testimonials() {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -15,7 +11,6 @@ function Testimonials() {
   const slide = testimonials[current];
 
   function goTo(index) {
-    // % keeps the index inside 0..total-1, so it wraps in both directions
     setCurrent((index + total) % total);
     setPlaying(false);
   }
@@ -34,7 +29,6 @@ function Testimonials() {
         />
 
         <div className={styles.viewport} aria-live="polite">
-          {/* key={current} remounts the card, which replays the fade-in */}
           <article
             key={current}
             className={styles.card}
@@ -47,9 +41,10 @@ function Testimonials() {
               ) : (
                 <>
                   <Illustration
+                    src={slide.thumbnail}
                     alt={`Video thumbnail of ${slide.name}`}
-                    width={620}
-                    height={480}
+                    width={664}
+                    height={512}
                     compact
                     className={styles.thumb}
                   />
@@ -63,9 +58,11 @@ function Testimonials() {
                       <PlayIcon />
                     </button>
                   ) : (
-                    <span className={styles.play} aria-hidden="true">
-                      <PlayIcon />
-                    </span>
+                    !slide.thumbnail && (
+                      <span className={styles.play} aria-hidden="true">
+                        <PlayIcon />
+                      </span>
+                    )
                   )}
                 </>
               )}
@@ -73,9 +70,16 @@ function Testimonials() {
 
             <figure className={styles.body}>
               <figcaption className={styles.person}>
-                <span className={styles.avatar}>
-                  <Illustration alt="" width={56} height={56} compact className={styles.round} />
-                </span>
+                <div className={styles.avatar}>
+                  <Illustration
+                    src={slide.avatar}
+                    alt=""
+                    width={56}
+                    height={56}
+                    compact
+                    className={styles.round}
+                  />
+                </div>
                 <span className={styles.name}>{slide.name}</span>
                 <QuoteIcon className={styles.quoteIcon} />
               </figcaption>
@@ -111,7 +115,14 @@ function Testimonials() {
 
 function PlayIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false">
+    <svg
+      viewBox="0 0 24 24"
+      width="28"
+      height="28"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path d="M8 5.5v13l10.5-6.5z" />
     </svg>
   );
@@ -119,7 +130,15 @@ function PlayIcon() {
 
 function QuoteIcon({ className }) {
   return (
-    <svg className={className} viewBox="0 0 48 40" width="48" height="40" fill="currentColor" aria-hidden="true" focusable="false">
+    <svg
+      className={className}
+      viewBox="0 0 48 40"
+      width="48"
+      height="40"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path d="M0 0h20v20c0 11-6 18-16 20l-2-6c5-2 8-6 8-14H0zm28 0h20v20c0 11-6 18-16 20l-2-6c5-2 8-6 8-14h-10z" />
     </svg>
   );

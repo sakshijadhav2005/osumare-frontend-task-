@@ -1,8 +1,3 @@
-// Faint city skyline behind the hero illustration.
-// Drawn as an inline SVG (a few rectangles) instead of an image:
-// no extra download, and it stays sharp at any screen size.
-
-// [x, width, height] of each building, in a 1440 x 360 drawing
 const BUILDINGS = [
   [0, 70, 210], [80, 50, 150], [140, 90, 260], [240, 60, 190],
   [310, 110, 300], [430, 70, 230], [510, 60, 170], [880, 70, 220],

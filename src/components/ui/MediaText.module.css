@@ -30,8 +30,6 @@
   line-height: 1.65;
 }
 
-/* Side by side from tablet landscape upwards.
-   As in the design: image about 500px wide, text takes the rest. */
 @media (min-width: 900px) {
   .wrap {
     grid-template-columns: minmax(0, 31rem) minmax(0, 1fr);

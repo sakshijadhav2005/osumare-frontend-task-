@@ -1,7 +1,5 @@
 import styles from './Logo.module.css';
 
-// Text version of the Osumare logo, used until the real logo is exported
-// from Figma as an SVG. The circle stands in for the coloured swirl.
 function Logo({ className = '' }) {
   return (
     <span className={`${styles.logo} ${className}`}>

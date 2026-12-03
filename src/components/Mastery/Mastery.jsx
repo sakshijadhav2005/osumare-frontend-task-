@@ -1,5 +1,6 @@
 import SectionHeading from '../ui/SectionHeading';
 import MediaText from '../ui/MediaText';
+import masteryImage from '../../assets/images/mastery.webp';
 import styles from './Mastery.module.css';
 
 function Mastery() {
@@ -11,9 +12,10 @@ function Mastery() {
         <MediaText
           title="Unlock the Potential of Digital Real Estate Excellence"
           image={{
+            src: masteryImage,
             alt: 'Person pushing a large rising arrow upwards, showing business growth',
-            width: 520,
-            height: 340,
+            width: 560,
+            height: 380,
           }}
         >
           <p>

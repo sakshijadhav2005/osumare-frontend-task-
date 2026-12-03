@@ -11,7 +11,6 @@ import {
 } from './socialIcons';
 import styles from './Footer.module.css';
 
-// Sections of this page, plus the main site for pages that are not here
 const menuLinks = [
   { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
@@ -21,7 +20,6 @@ const menuLinks = [
   { label: 'Career', href: 'https://www.osumare.com/' },
 ];
 
-// TODO: replace with Osumare's real profile URLs
 const socialLinks = [
   { label: 'X (Twitter)', href: 'https://x.com/', Icon: XIcon },
   { label: 'Facebook', href: 'https://www.facebook.com/', Icon: FacebookIcon },
@@ -62,7 +60,7 @@ function Footer() {
               </li>
               <li>
                 <PhoneIcon />
-                <a href="tel:+918459876226">+91 8459 8762 26</a>
+                <a href="tel:+918459876226">+91&nbsp;8459&nbsp;8762&nbsp;26</a>
               </li>
             </ul>
           </div>

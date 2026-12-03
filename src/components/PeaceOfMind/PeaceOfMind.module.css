@@ -1,4 +1,3 @@
-/* The glowing background is shared with Testimonials (.glow-band in global.css) */
 .section {
   padding-block: clamp(4rem, 9vw, 7rem) var(--section-space);
 }

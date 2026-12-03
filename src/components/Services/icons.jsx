@@ -1,7 +1,3 @@
-// Small icons for the service cards, drawn as simple SVG shapes (24 x 24).
-// They are decorative (the card title says what the service is),
-// so they are hidden from screen readers.
-
 function Icon({ children }) {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">

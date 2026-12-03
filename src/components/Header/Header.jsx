@@ -6,8 +6,9 @@ function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <a href="#top" className={styles.logoLink} aria-label="Osumare, back to top">
+        <a href="#top" className={styles.logoLink}>
           <Logo />
+          <span className="visually-hidden"> (back to top)</span>
         </a>
 
         <Button href="#contact" variant="outline" size="sm">

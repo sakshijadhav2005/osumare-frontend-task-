@@ -1,66 +1,36 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import SectionHeading from '../ui/SectionHeading';
 import Button from '../ui/Button';
 import { validateContact } from './validate';
 import styles from './Contact.module.css';
 
-const EMPTY_FORM = { name: '', phone: '', email: '', message: '' };
+const emptyForm = { name: '', phone: '', email: '', message: '' };
 
-// Contact form with our own validation (noValidate turns off the browser's
-// pop-ups so every browser shows the same messages).
-// There is no backend in this assignment, so a valid form shows a thank-you
-// message instead of sending the data anywhere.
 function Contact() {
-  const [values, setValues] = useState(EMPTY_FORM);
+  const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
-  const formRef = useRef(null);
 
   function handleChange(event) {
     const { name, value } = event.target;
-    setValues((current) => ({ ...current, [name]: value }));
+    setValues({ ...values, [name]: value });
+    setErrors({ ...errors, [name]: undefined });
     setSent(false);
-    // Remove a field's error as soon as the user starts fixing it
-    if (errors[name]) {
-      setErrors((current) => ({ ...current, [name]: undefined }));
-    }
   }
 
   function handleSubmit(event) {
     event.preventDefault();
-    const found = validateContact(values);
-    setErrors(found);
+    const newErrors = validateContact(values);
+    setErrors(newErrors);
 
-    const firstInvalid = Object.keys(found)[0];
-    if (firstInvalid) {
-      // Move focus to the first field that needs fixing
-      formRef.current.elements[firstInvalid].focus();
+    const fieldsWithErrors = Object.keys(newErrors);
+    if (fieldsWithErrors.length > 0) {
+      document.getElementById(`contact-${fieldsWithErrors[0]}`).focus();
       return;
     }
 
     setSent(true);
-    setValues(EMPTY_FORM);
-  }
-
-  // Props shared by every field: value, change handler and error wiring
-  function fieldProps(name) {
-    return {
-      id: `contact-${name}`,
-      name,
-      value: values[name],
-      onChange: handleChange,
-      className: `${styles.input} ${errors[name] ? styles.invalid : ''}`,
-      'aria-invalid': errors[name] ? true : undefined,
-      'aria-describedby': errors[name] ? `contact-${name}-error` : undefined,
-    };
-  }
-
-  function errorText(name) {
-    return errors[name] ? (
-      <p id={`contact-${name}-error`} className={styles.error}>
-        {errors[name]}
-      </p>
-    ) : null;
+    setValues(emptyForm);
   }
 
   return (
@@ -78,62 +48,53 @@ function Contact() {
           }
         />
 
-        <form ref={formRef} className={styles.card} onSubmit={handleSubmit} noValidate>
+        <form className={styles.card} onSubmit={handleSubmit} noValidate>
           <div className={styles.fields}>
-            <div className={styles.field}>
-              <label htmlFor="contact-name" className={styles.label}>
-                Name
-              </label>
-              <input
-                type="text"
-                autoComplete="name"
-                placeholder="Enter your name"
-                {...fieldProps('name')}
-              />
-              {errorText('name')}
-            </div>
-
-            <div className={styles.field}>
-              <label htmlFor="contact-phone" className={styles.label}>
-                Phone
-              </label>
-              <input
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder="Enter your Number"
-                {...fieldProps('phone')}
-              />
-              {errorText('phone')}
-            </div>
-
-            <div className={styles.field}>
-              <label htmlFor="contact-email" className={styles.label}>
-                Email
-              </label>
-              <input
-                type="email"
-                autoComplete="email"
-                placeholder="Enter your email"
-                {...fieldProps('email')}
-              />
-              {errorText('email')}
-            </div>
-
-            <div className={`${styles.field} ${styles.messageField}`}>
-              <label htmlFor="contact-message" className={styles.label}>
-                Message
-              </label>
-              <textarea rows={7} placeholder="Enter your Message." {...fieldProps('message')} />
-              {errorText('message')}
-            </div>
+            <Field
+              label="Name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              placeholder="Enter your name"
+              value={values.name}
+              error={errors.name}
+              onChange={handleChange}
+            />
+            <Field
+              label="Phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              placeholder="Enter your Number"
+              value={values.phone}
+              error={errors.phone}
+              onChange={handleChange}
+            />
+            <Field
+              label="Email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="Enter your email"
+              value={values.email}
+              error={errors.email}
+              onChange={handleChange}
+            />
+            <Field
+              label="Message"
+              name="message"
+              type="textarea"
+              placeholder="Enter your Message."
+              value={values.message}
+              error={errors.message}
+              onChange={handleChange}
+            />
           </div>
 
           <div className={styles.actions}>
             <Button type="submit" size="lg">
               Get started
             </Button>
-            {/* role="status" makes screen readers announce the message */}
             <p role="status" className={styles.success}>
               {sent && "Thank you! We've received your message and will get back to you soon."}
             </p>
@@ -141,6 +102,52 @@ function Contact() {
         </form>
       </div>
     </section>
+  );
+}
+
+function Field({ label, name, type, autoComplete, placeholder, value, error, onChange }) {
+  const id = `contact-${name}`;
+  const errorId = `contact-${name}-error`;
+
+  let inputClass = styles.input;
+  if (error) {
+    inputClass = `${styles.input} ${styles.invalid}`;
+  }
+
+  let fieldClass = styles.field;
+  if (type === 'textarea') {
+    fieldClass = `${styles.field} ${styles.messageField}`;
+  }
+
+  const inputProps = {
+    id,
+    name,
+    value,
+    placeholder,
+    onChange,
+    className: inputClass,
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': error ? errorId : undefined,
+  };
+
+  return (
+    <div className={fieldClass}>
+      <label htmlFor={id} className={styles.label}>
+        {label}
+      </label>
+
+      {type === 'textarea' ? (
+        <textarea rows={7} {...inputProps} />
+      ) : (
+        <input type={type} autoComplete={autoComplete} {...inputProps} />
+      )}
+
+      {error && (
+        <p id={errorId} className={styles.error}>
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 

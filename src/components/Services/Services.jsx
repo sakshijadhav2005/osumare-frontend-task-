@@ -13,7 +13,6 @@ function Services() {
           subtitle="Strategies that Drive Property Market Excellence"
         />
 
-        {/* A list, so screen readers announce "list, 8 items" */}
         <ul className={styles.grid}>
           {services.map(({ title, text, Icon }) => (
             <li key={title} className={styles.card}>

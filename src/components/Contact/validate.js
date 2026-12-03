@@ -1,7 +1,3 @@
-// Checks the contact form values and returns { fieldName: 'error message' }.
-// An empty object means everything is valid.
-// Kept separate from the component so the rules are easy to read and test.
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function validateContact({ name, phone, email, message }) {
@@ -11,7 +7,6 @@ export function validateContact({ name, phone, email, message }) {
     errors.name = 'Please enter your name.';
   }
 
-  // Allow spaces, dashes, brackets and a leading +, then count the digits
   const digits = phone.replace(/[\s\-()]/g, '').replace(/^\+/, '');
   if (!digits) {
     errors.phone = 'Please enter your phone number.';

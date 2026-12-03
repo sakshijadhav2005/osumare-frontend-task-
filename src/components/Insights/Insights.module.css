@@ -4,6 +4,7 @@
 
 .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: center;
 }
@@ -60,10 +61,10 @@
 }
 
 .image {
+  width: 100%;
   max-width: 35rem;
 }
 
-/* Desktop: cards on the left, overlapping the grey panel by ~6rem */
 @media (min-width: 1024px) {
   .layout {
     grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);

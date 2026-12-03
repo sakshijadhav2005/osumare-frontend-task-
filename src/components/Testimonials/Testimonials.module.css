@@ -35,7 +35,6 @@
   }
 }
 
-/* Video thumbnail with the play button centred on top */
 .media {
   position: relative;
 }
@@ -47,7 +46,7 @@
 
 .video {
   width: 100%;
-  aspect-ratio: 620 / 480;
+  aspect-ratio: 664 / 512;
   border-radius: var(--radius-sm);
   background-color: #000;
 }
@@ -61,7 +60,7 @@
   width: 4rem;
   height: 4rem;
   padding: 0;
-  padding-left: 4px; /* the triangle looks centred when nudged right */
+  padding-left: 4px;
   border: 0;
   border-radius: 50%;
   background-color: #fff;
@@ -97,7 +96,6 @@ button.play:hover {
   color: var(--color-heading);
 }
 
-/* Pushes the quote mark to the right edge */
 .quoteIcon {
   margin-left: auto;
   flex-shrink: 0;

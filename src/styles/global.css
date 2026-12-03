@@ -1,8 +1,4 @@
-/* Design tokens: colors, fonts and spacing taken from the Figma design,
-   so every component uses the same values. */
 :root {
-  /* Brand blue. The Figma blue (#0A7CFF) only reaches 3.9:1 contrast with
-     white text; #0070F0 looks the same and passes WCAG AA (4.6:1). */
   --color-primary: #0070f0;
   --color-primary-hover: #005bc4;
   --color-primary-soft: #eaf3ff;
@@ -26,13 +22,11 @@
 
   --shadow-card: 0 4px 24px rgb(16 24 40 / 0.08);
 
-  /* 1280px of content + side padding, matching the 1440px Figma frame */
   --container-padding: clamp(1rem, 4vw, 2.5rem);
   --container-max: calc(1280px + 2 * var(--container-padding));
   --section-space: clamp(3rem, 6vw, 5rem);
 }
 
-/* Small reset so all browsers start from the same defaults */
 *,
 *::before,
 *::after {
@@ -92,13 +86,11 @@ button {
   cursor: pointer;
 }
 
-/* Accessibility: a clearly visible outline for keyboard users only */
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
-/* Hidden until a keyboard user presses Tab */
 .skip-link {
   position: absolute;
   top: 0;
@@ -114,7 +106,6 @@ button {
   transform: translateY(0);
 }
 
-/* Shared layout helper: centred content with side padding */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -122,18 +113,14 @@ button {
   padding-inline: var(--container-padding);
 }
 
-/* Soft blue glow on the left and peach glow on the right, shared by
-   neighbouring sections so the colour flows across them without a seam */
 .glow-band {
   background:
     radial-gradient(40rem 32rem at 6% 30%, #dbe9ff 0%, transparent 70%),
     radial-gradient(36rem 30rem at 96% 24%, #fde6dc 0%, transparent 70%),
     radial-gradient(34rem 26rem at 2% 62%, #e7f0ff 0%, transparent 70%),
-    radial-gradient(30rem 24rem at 98% 55%, #fdeee7 0%, transparent 70%),
-    #fff;
+    radial-gradient(30rem 24rem at 98% 55%, #fdeee7 0%, transparent 70%), #fff;
 }
 
-/* Text only for screen readers */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -146,7 +133,6 @@ button {
   border: 0;
 }
 
-/* Respect users who ask the system for less motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -1,6 +1,3 @@
-// Simple social media icons drawn as SVG (24 x 24), coloured with currentColor.
-// Hidden from screen readers: each link has its own aria-label instead.
-
 function Svg({ children, ...rest }) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" {...rest}>

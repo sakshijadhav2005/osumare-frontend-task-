@@ -1,7 +1,5 @@
 .section {
   padding-block: var(--section-space);
-  /* Light grey in the middle, white at both edges so there is no seam
-     with the white sections above and below */
   background: linear-gradient(#fff, var(--color-surface) 45%, #fff);
 }
 
@@ -49,7 +47,6 @@
   transition: transform 0.3s ease;
 }
 
-/* Open item: blue bar with white text and a soft blue glow, as in the design */
 .open .question {
   background-color: var(--color-primary);
   color: #fff;
@@ -60,9 +57,6 @@
   transform: rotate(180deg);
 }
 
-/* Smooth open/close: animate the row height from 0fr to 1fr.
-   visibility: hidden keeps a closed answer out of the tab order and away
-   from screen readers; it switches only after the closing animation. */
 .panel {
   display: grid;
   grid-template-rows: 0fr;

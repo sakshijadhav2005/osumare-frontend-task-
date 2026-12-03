@@ -9,8 +9,6 @@ import {
   VideoIcon,
 } from './icons';
 
-// Text copied from the Figma design. Kept as data so the cards are
-// rendered from one list instead of repeating the same markup 8 times.
 const services = [
   {
     title: 'Automotive SEO',
