@@ -1,5 +1,10 @@
 import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
+import Mastery from './components/Mastery/Mastery';
+import Services from './components/Services/Services';
+import Insights from './components/Insights/Insights';
+import Conversions from './components/Conversions/Conversions';
+import Expertise from './components/Expertise/Expertise';
 
 function App() {
   return (
@@ -13,6 +18,11 @@ function App() {
 
       <main id="main">
         <Hero />
+        <Mastery />
+        <Services />
+        <Insights />
+        <Conversions />
+        <Expertise />
       </main>
     </>
   );

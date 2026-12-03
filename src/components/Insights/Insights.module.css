@@ -1,0 +1,83 @@
+.section {
+  padding-block: var(--section-space);
+}
+
+.layout {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: #f1f3f6;
+  color: var(--color-primary);
+}
+
+.cardTitle {
+  margin-bottom: 0.375rem;
+  font-family: var(--font-alt);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 600;
+}
+
+.cardText {
+  font-family: var(--font-alt);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.panel {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.image {
+  max-width: 35rem;
+}
+
+/* Desktop: cards on the left, overlapping the grey panel by ~6rem */
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .list {
+    position: relative;
+    z-index: 1;
+  }
+
+  .panel {
+    margin-left: -6rem;
+    padding-left: calc(6rem + 3rem);
+    min-height: 100%;
+  }
+}
