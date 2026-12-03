@@ -5,7 +5,7 @@ import styles from './Services.module.css';
 
 function Services() {
   return (
-    <section className={styles.section} aria-labelledby="services-title">
+    <section id="services" className={styles.section} aria-labelledby="services-title">
       <div className="container">
         <SectionHeading
           id="services-title"

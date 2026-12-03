@@ -1,0 +1,24 @@
+/* The glowing background is shared with Testimonials (.glow-band in global.css) */
+.section {
+  padding-block: clamp(4rem, 9vw, 7rem) var(--section-space);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+  font-weight: 700;
+}
+
+.text {
+  max-width: 46rem;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+}

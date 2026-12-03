@@ -10,7 +10,7 @@ function FeatureGrid({ items }) {
       {items.map(({ title, text, imageAlt }) => (
         <li key={title} className={styles.item}>
           <div className={styles.circle}>
-            <Illustration alt={imageAlt} width={120} height={120} compact />
+            <Illustration alt={imageAlt} width={120} height={120} compact className={styles.round} />
           </div>
           <h3 className={styles.title}>{title}</h3>
           <p className={styles.text}>{text}</p>

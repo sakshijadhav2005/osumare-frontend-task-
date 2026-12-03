@@ -4,7 +4,7 @@ import styles from './Mastery.module.css';
 
 function Mastery() {
   return (
-    <section className={styles.section} aria-labelledby="mastery-title">
+    <section id="about" className={styles.section} aria-labelledby="mastery-title">
       <div className="container">
         <SectionHeading id="mastery-title" title="Real Estate-Focused Digital Mastery" />
 

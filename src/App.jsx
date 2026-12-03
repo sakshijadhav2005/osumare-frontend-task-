@@ -5,6 +5,11 @@ import Services from './components/Services/Services';
 import Insights from './components/Insights/Insights';
 import Conversions from './components/Conversions/Conversions';
 import Expertise from './components/Expertise/Expertise';
+import PeaceOfMind from './components/PeaceOfMind/PeaceOfMind';
+import Testimonials from './components/Testimonials/Testimonials';
+import Faq from './components/Faq/Faq';
+import Contact from './components/Contact/Contact';
+import Footer from './components/Footer/Footer';
 
 function App() {
   return (
@@ -23,7 +28,17 @@ function App() {
         <Insights />
         <Conversions />
         <Expertise />
+        <div className="glow-band">
+          <PeaceOfMind />
+          <Testimonials />
+        </div>
+        <Faq />
+        <div className="glow-band">
+          <Contact />
+        </div>
       </main>
+
+      <Footer />
     </>
   );
 }

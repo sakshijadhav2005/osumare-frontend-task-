@@ -33,6 +33,10 @@
   background-color: #f2f3f5;
 }
 
+.round {
+  border-radius: 50%;
+}
+
 .title {
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   font-weight: 700;

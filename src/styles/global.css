@@ -122,6 +122,17 @@ button {
   padding-inline: var(--container-padding);
 }
 
+/* Soft blue glow on the left and peach glow on the right, shared by
+   neighbouring sections so the colour flows across them without a seam */
+.glow-band {
+  background:
+    radial-gradient(40rem 32rem at 6% 30%, #dbe9ff 0%, transparent 70%),
+    radial-gradient(36rem 30rem at 96% 24%, #fde6dc 0%, transparent 70%),
+    radial-gradient(34rem 26rem at 2% 62%, #e7f0ff 0%, transparent 70%),
+    radial-gradient(30rem 24rem at 98% 55%, #fdeee7 0%, transparent 70%),
+    #fff;
+}
+
 /* Text only for screen readers */
 .visually-hidden {
   position: absolute;

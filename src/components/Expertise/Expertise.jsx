@@ -27,7 +27,7 @@ const caseStudies = [
 
 function Expertise() {
   return (
-    <section className={styles.section} aria-labelledby="expertise-title">
+    <section id="work" className={styles.section} aria-labelledby="expertise-title">
       <div className="container">
         <SectionHeading id="expertise-title" title="Our Expertise in Action" />
         <FeatureGrid items={caseStudies} />
