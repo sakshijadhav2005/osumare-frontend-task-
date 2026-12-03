@@ -1,0 +1,19 @@
+/* Sits on top of the hero background */
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+.logoLink {
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}

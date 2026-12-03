@@ -1,0 +1,13 @@
+/* Temporary box shown until the real image is added */
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 1rem;
+  border: 2px dashed #b9c3d3;
+  border-radius: var(--radius-md);
+  background-color: rgb(234 243 255 / 0.6);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}

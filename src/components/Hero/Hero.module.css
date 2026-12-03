@@ -1,0 +1,71 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* Leaves room for the header, which sits on top of the hero */
+  padding-top: clamp(7rem, 14vw, 10rem);
+  /* Soft blue glow at the top right, fading into light grey */
+  background:
+    radial-gradient(ellipse 60% 55% at 85% 15%, #e4eeff 0%, transparent 70%),
+    linear-gradient(#ffffff, #f8f9fb);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  text-align: center;
+}
+
+.title {
+  max-width: 30ch;
+  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.highlight {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.subtitle {
+  max-width: 48rem;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.375rem);
+  color: var(--color-text);
+}
+
+/* Illustration area with skyline behind and a grey "ground" band */
+.scene {
+  position: relative;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Full width, height follows the drawing's 1440:360 shape */
+.skyline {
+  position: absolute;
+  left: 0;
+  bottom: 38%;
+  width: 100%;
+  fill: #f0f2f5;
+}
+
+/* Ground band, with white below it (as in the design) */
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: 62% 0 0;
+  border-top: 14px solid #eceef1;
+  background-color: #fff;
+}
+
+.imageWrap {
+  position: relative;
+  z-index: 1;
+  max-width: calc(780px + 2 * var(--container-padding));
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
