@@ -1,6 +1,3 @@
-// Service card icons.
-// Glyphs from the Figma file: 24 px icons drawn at (14, 14) inside a 52 px circle,
-// so the viewBox crops to that square. The circle itself comes from CSS.
 function Icon({ d }) {
   return (
     <svg viewBox="14 14 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
