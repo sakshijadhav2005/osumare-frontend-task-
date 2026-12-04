@@ -31,10 +31,10 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.25rem;
+  height: 3.25rem;
   border-radius: 50%;
-  background-color: #f1f3f6;
+  background-color: #f5f5f5;
   color: var(--color-primary);
 }
 
@@ -53,16 +53,13 @@
 }
 
 .panel {
-  display: grid;
-  place-items: center;
-  padding: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
 }
 
 .image {
   width: 100%;
-  max-width: 35rem;
 }
 
 @media (min-width: 1024px) {
@@ -78,7 +75,5 @@
 
   .panel {
     margin-left: -6rem;
-    padding-left: calc(6rem + 3rem);
-    min-height: 100%;
   }
 }

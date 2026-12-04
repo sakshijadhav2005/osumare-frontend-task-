@@ -1,6 +1,6 @@
 import SectionHeading from '../ui/SectionHeading';
 import MediaText from '../ui/MediaText';
-import masteryImage from '../../assets/images/mastery.webp';
+import masteryImage from '../../assets/images/mastery.svg';
 import styles from './Mastery.module.css';
 
 function Mastery() {
@@ -14,8 +14,8 @@ function Mastery() {
           image={{
             src: masteryImage,
             alt: 'Person pushing a large rising arrow upwards, showing business growth',
-            width: 560,
-            height: 380,
+            width: 507,
+            height: 342,
           }}
         >
           <p>

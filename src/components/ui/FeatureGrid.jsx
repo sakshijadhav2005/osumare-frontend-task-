@@ -10,8 +10,8 @@ function FeatureGrid({ items }) {
             <Illustration
               src={image}
               alt={imageAlt}
-              width={208}
-              height={208}
+              width={128}
+              height={128}
               compact
               className={styles.round}
             />

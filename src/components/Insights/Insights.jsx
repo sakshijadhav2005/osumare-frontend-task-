@@ -1,7 +1,7 @@
 import SectionHeading from '../ui/SectionHeading';
 import Illustration from '../ui/Illustration';
 import { SparkleIcon, BoltIcon, ShieldIcon, SearchDocIcon } from './icons';
-import insightsImage from '../../assets/images/insights.webp';
+import insightsImage from '../../assets/images/insights.svg';
 import styles from './Insights.module.css';
 
 const insights = [
@@ -56,8 +56,8 @@ function Insights() {
             <Illustration
               src={insightsImage}
               alt="Presenter pointing at a board that says 'We Are Expert'"
-              width={478}
-              height={468}
+              width={793}
+              height={736}
               className={styles.image}
             />
           </div>

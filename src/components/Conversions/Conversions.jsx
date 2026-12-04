@@ -1,7 +1,7 @@
 import SectionHeading from '../ui/SectionHeading';
 import MediaText from '../ui/MediaText';
 import FeatureGrid from '../ui/FeatureGrid';
-import conversionsImage from '../../assets/images/conversions.webp';
+import conversionsImage from '../../assets/images/conversions.svg';
 import ctaIcon from '../../assets/images/strategy-cta.webp';
 import landingIcon from '../../assets/images/strategy-landing.webp';
 import socialIcon from '../../assets/images/strategy-social.webp';
@@ -51,8 +51,8 @@ function Conversions() {
             image={{
               src: conversionsImage,
               alt: 'House being inspected through a magnifying glass',
-              width: 488,
-              height: 446,
+              width: 500,
+              height: 400,
             }}
           >
             <p>

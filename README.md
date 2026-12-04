@@ -46,7 +46,7 @@ npm run dev        # development server at http://localhost:5173
 | **CSS Modules** | Each component has its own stylesheet; class names cannot clash between sections |
 | **Plain CSS** (custom properties, grid, flexbox, `clamp()`) | No CSS framework needed; design tokens live in one file |
 
-No UI library is used: every component and icon was written for this page.
+No UI library is used: every component was written for this page; icons and illustrations come from the Figma file.
 
 ---
 
@@ -93,7 +93,9 @@ Content such as the 8 services, FAQs and testimonials is kept in small data file
 - Each section was compared side by side with the design at desktop, tablet and mobile widths.
 
 ### 3. Images and assets
-- **Icons are inline SVG** written for this page: no icon font or image downloads, sharp on every screen.
+- **Icons are inline SVG** using the glyph paths from the Figma file: no icon font or image downloads, sharp on every screen.
+- **Illustrations are vector SVG** exported from Figma. Each Figma illustration was made of up to 84 separate layers; they are merged into **one file per illustration** (4 requests instead of about 150), with coordinates rounded to 0.01 px. One 2 MB layer that was fully transparent (`opacity="0"`) was dropped. The sign text ("We Need Marketing", "We Are Expert") is converted to outlines, so no extra font is downloaded.
+- The hero illustration is 13 KB gzipped (the earlier screenshot WebP was 40 KB), which helps Largest Contentful Paint.
 - The hero skyline is drawn in SVG instead of being a large background image.
 - **Fonts:** only the 4 Latin `woff2` files the page uses (about 100 KB in total), instead of every language subset.
 - Every image goes through the `Illustration` component, which always sets `width` and `height` so the layout never jumps while images load.
@@ -172,14 +174,20 @@ The design's own wording is otherwise kept, including the repeated "Driving Prop
 
 ## Images
 
-The illustrations are in `src/assets/images/` as WebP files (about 175 KB in total). They were cut from screenshots of the Figma design, so they are slightly soft at full size. For sharper images, export them from Figma at **2x** and replace the files with the same names.
+All images are in `src/assets/images/` and come from the Figma file:
 
-Each image is passed to the `Illustration` component, which sets its size and lazy loading:
+| Files | Format | Size (gzipped) |
+|---|---|---|
+| `hero.svg`, `mastery.svg`, `insights.svg`, `conversions.svg` | Vector SVG, one file per illustration | 13–28 KB each, about 89 KB in total |
+| `strategy-*.webp`, `case-*.webp` (round feature pictures) | WebP at the Figma size of 128 px | 1–6 KB each |
+| `testimonial-*.webp` | WebP | 14 KB in total |
+
+SVG files stay sharp at any screen size and density. Each image is passed to the `Illustration` component, which sets its size and lazy loading:
 
 ```jsx
-import heroImage from '../../assets/images/hero.webp';
+import heroImage from '../../assets/images/hero.svg';
 
-<Illustration src={heroImage} alt="House with a 'We Need Marketing' sign" width={882} height={588} priority />
+<Illustration src={heroImage} alt="House with a 'We Need Marketing' sign in front of it" width={796} height={538} priority />
 ```
 
 Vite adds a content hash to the file name, so browsers can cache it long-term.

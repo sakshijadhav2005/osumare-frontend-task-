@@ -1,7 +1,7 @@
 import Button from '../ui/Button';
 import Illustration from '../ui/Illustration';
 import Skyline from './Skyline';
-import heroImage from '../../assets/images/hero.webp';
+import heroImage from '../../assets/images/hero.svg';
 import styles from './Hero.module.css';
 
 function Hero() {
@@ -26,8 +26,8 @@ function Hero() {
           <Illustration
             src={heroImage}
             alt="House with a 'We Need Marketing' sign in front of it"
-            width={882}
-            height={588}
+            width={796}
+            height={538}
             priority
           />
         </div>
