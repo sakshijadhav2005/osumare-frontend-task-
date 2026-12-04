@@ -56,6 +56,7 @@ No UI library is used: every component was written for this page; icons and illu
 public/
   fonts/                 Self-hosted fonts (Latin only, woff2)
   favicon.svg
+  robots.txt             Allows all crawlers (needed for the Lighthouse SEO check)
 src/
   main.jsx               Entry point
   App.jsx                Page layout: the sections in order
@@ -136,19 +137,20 @@ Content such as the 8 services, FAQs and testimonials is kept in small data file
 
 ## Audit results
 
-Run on the production build (`npm run build`), with the real images.
+Run on the production build (`npm run build` + `npm run preview`), with the Figma SVG illustrations.
 
-**Lighthouse 13 (Chrome 158)**
+**Lighthouse 13.7 (Chrome 158), 4 December 2026.** Mobile figures are the median of three runs; the Performance score was 99 in all three.
 
 | | Mobile | Desktop |
 |---|---|---|
-| Performance | 98 | 100 |
+| Performance | 99 | 100 |
 | Accessibility | 100 | 100 |
 | Best Practices | 100 | 100 |
 | SEO | 100 | 100 |
-| Largest Contentful Paint | 2.5 s | 0.7 s |
+| First Contentful Paint | 0.8 s | 0.4 s |
+| Largest Contentful Paint | 2.0 s | 0.5 s |
 | Cumulative Layout Shift | 0 | 0 |
-| Total Blocking Time | 0 ms | 0 ms |
+| Total Blocking Time | 10 ms | 0 ms |
 
 **Validation:** html-validate on the rendered page: 0 errors. csstree-validator on the CSS: 0 errors.
 
