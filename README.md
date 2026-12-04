@@ -2,7 +2,7 @@
 
 A responsive landing page for Osumare's real-estate digital marketing services, built from the provided Figma design with **React** and **Vite**.
 
-**Live demo:** _add your Netlify / Vercel link here_
+**Live demo:** https://osumare-frontend-task.vercel.app/
 
 ---
 
